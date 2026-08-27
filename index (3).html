@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Park Vocabulary Helper - Mobile A1 ESL</title>
+  <style>
+    :root{
+      --bg:#f6fbff; --card:#fff; --text:#1f2937; --muted:#667085;
+      --blue:#4f8cff; --blue2:#356ed8; --soft:#eef5ff; --green:#eefaf3;
+      --border:#dce7f5; --shadow:0 14px 34px rgba(31,42,55,.10);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; min-height:100vh; padding:24px;
+      font-family:Arial,Helvetica,sans-serif;
+      background:linear-gradient(180deg,#f9fcff,#eef6ff);
+      color:var(--text);
+      display:flex; justify-content:center; align-items:center;
+    }
+    .app{
+      width:min(760px,100%); background:var(--card); border:1px solid var(--border);
+      border-radius:24px; box-shadow:var(--shadow); overflow:hidden;
+    }
+    header{
+      background:var(--soft); padding:22px 24px 18px; border-bottom:1px solid var(--border);
+    }
+    h1{margin:0 0 6px;font-size:clamp(1.5rem,3vw,2rem)}
+    .sub{margin:0;color:var(--muted);line-height:1.5}
+    .progress-label{margin-top:16px;font-size:.95rem;color:var(--muted)}
+    .progress{height:10px;background:#dfeafb;border-radius:999px;overflow:hidden;margin-top:7px}
+    .bar{height:100%;width:20%;background:var(--blue);transition:width .3s ease}
+    main{padding:24px}
+    .intro{
+      background:#f7f9fc; border-radius:16px; padding:14px 16px; line-height:1.55;
+      margin-bottom:18px;
+    }
+    .sentence-card{
+      border:2px solid var(--border); border-radius:18px; padding:18px; background:#fff;
+    }
+    .sentence-label{font-size:.95rem;color:var(--muted);margin-bottom:7px}
+    .sentence{
+      font-size:clamp(1.2rem,2.4vw,1.45rem); font-weight:700; line-height:1.55;
+      margin:0 0 14px;
+    }
+    .listen{
+      background:#edf2f7; color:var(--text); border:0; border-radius:12px;
+      padding:11px 15px; font-size:1rem; font-weight:700; cursor:pointer;
+    }
+    .listen:hover{background:#e4eaf1}
+    .answer-area{margin-top:18px}
+    .input-row{display:flex;gap:10px;flex-wrap:wrap}
+    input{
+      flex:1 1 280px; min-height:52px; border:2px solid var(--border); border-radius:14px;
+      padding:0 14px; font-size:1.08rem; outline:none;
+    }
+    input:focus{border-color:var(--blue)}
+    button.action{
+      min-height:52px; border:0; border-radius:14px; padding:0 18px;
+      font-size:1rem; font-weight:700; cursor:pointer;
+    }
+    .check{background:var(--blue);color:#fff}
+    .check:hover{background:var(--blue2)}
+    .clue{background:#edf2f7;color:var(--text)}
+    .next{background:var(--blue);color:#fff}
+    .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .feedback{
+      margin-top:18px; min-height:72px; padding:15px 16px; border-radius:16px;
+      background:#f7f9fc; line-height:1.55; font-size:1.05rem;
+    }
+    .feedback.good{background:var(--green)}
+    .hidden{display:none!important}
+    .footer-note{margin-top:12px;font-size:.9rem;color:var(--muted)}
+    .restart{
+      margin-top:18px;background:#fff;border:1px solid var(--border);border-radius:12px;
+      padding:10px 14px;font-weight:700;cursor:pointer;
+    }
+    @media(max-width:520px){
+      body{padding:10px;align-items:flex-start}
+      header,main{padding-left:16px;padding-right:16px}
+      .input-row .action,.row .action{width:100%}
+      .listen{width:100%}
+    }
+  </style>
+
+<style>
+@media (max-width: 520px) {
+  body {
+    padding: 0 !important;
+    align-items: flex-start !important;
+    background: #ffffff !important;
+  }
+  .app {
+    width: 100% !important;
+    min-height: 100vh !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  header {
+    padding: 18px 16px 14px !important;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+  }
+  main { padding: 16px !important; }
+  h1 { font-size: 1.45rem !important; }
+  .sub { font-size: .95rem !important; }
+  .intro {
+    margin-bottom: 14px !important;
+    padding: 12px 14px !important;
+  }
+  .sentence-card { padding: 16px !important; }
+  .sentence {
+    font-size: 1.22rem !important;
+    line-height: 1.5 !important;
+  }
+  input {
+    width: 100% !important;
+    flex-basis: 100% !important;
+    min-height: 54px !important;
+    font-size: 16px !important;
+  }
+  .input-row .action,
+  .row .action,
+  .listen,
+  .restart {
+    width: 100% !important;
+    min-height: 54px !important;
+    font-size: 1rem !important;
+  }
+  .row { gap: 8px !important; }
+  .feedback {
+    min-height: 68px !important;
+    font-size: 1rem !important;
+  }
+  .footer-note { line-height: 1.4 !important; }
+}
+@media (max-width: 360px) {
+  header { padding: 14px 12px 12px !important; }
+  main { padding: 12px !important; }
+  h1 { font-size: 1.3rem !important; }
+  .sentence { font-size: 1.12rem !important; }
+}
+</style>
+
+</head>
+<body>
+  <section class="app">
+    <header>
+      <h1>🌳 Park Vocabulary Helper</h1>
+      <p class="sub">Read. Think. Type one word. You can ask for two clues.</p>
+      <div class="progress-label" id="progressLabel">Sentence 1 of 5</div>
+      <div class="progress"><div class="bar" id="bar"></div></div>
+    </header>
+
+    <main>
+      <div class="intro" id="intro">
+        Hello! 😊 We will practice words about the park.<br>
+        Take your time. You can ask for a clue.
+      </div>
+
+      <div class="sentence-card">
+        <div class="sentence-label">Complete the sentence:</div>
+        <p class="sentence" id="sentenceText"></p>
+        <button class="listen" id="listenBtn" type="button">🔊 Listen to the sentence</button>
+      </div>
+
+      <div class="answer-area">
+        <div class="input-row">
+          <input id="answerInput" type="text" autocomplete="off"
+                 placeholder="Type one word" aria-label="Type one word">
+          <button class="action check" id="checkBtn" type="button">Check</button>
+        </div>
+
+        <div class="row">
+          <button class="action clue" id="clueBtn" type="button">💡 Give me a clue</button>
+          <button class="action next hidden" id="nextBtn" type="button">Next sentence →</button>
+        </div>
+
+        <div class="feedback" id="feedback">
+          Think about the missing word. Then type your answer.
+        </div>
+
+        <div class="footer-note">The chatbot helps you think. It does not show the answer.</div>
+        <button class="restart" id="restartBtn" type="button">Start again</button>
+      </div>
+    </main>
+  </section>
+
+<script>
+const activities = [
+  {
+    sentence:"I sit on a wooden ______ when I am tired.",
+    answer:"bench",
+    clues:[
+      "Clue 1: You can sit on this in a park.",
+      "Clue 2: It is usually made of wood or metal. Two or more people can sit on it."
+    ]
+  },
+  {
+    sentence:"Big ______ surround the walking area.",
+    answer:"trees",
+    clues:[
+      "Clue 1: Look at the tall plants in the park.",
+      "Clue 2: They have trunks, branches, and leaves. The word is plural."
+    ]
+  },
+  {
+    sentence:"Every tall ______ turns on at night.",
+    answer:"light",
+    clues:[
+      "Clue 1: This helps people see at night.",
+      "Clue 2: You can see it on a lamp post."
+    ]
+  },
+  {
+    sentence:"People ______ down the wide walkway.",
+    answer:"walk",
+    clues:[
+      "Clue 1: Think about an action you do with your feet.",
+      "Clue 2: The sentence needs an action word after “People.”"
+    ]
+  },
+  {
+    sentence:"The long ______ is clean and clear today.",
+    answer:"path",
+    clues:[
+      "Clue 1: People use this to move through the park.",
+      "Clue 2: It is a place where people can walk."
+    ]
+  }
+];
+
+let index = 0;
+let clueIndex = 0;
+let finishedCurrent = false;
+
+const sentenceText = document.getElementById("sentenceText");
+const answerInput = document.getElementById("answerInput");
+const checkBtn = document.getElementById("checkBtn");
+const clueBtn = document.getElementById("clueBtn");
+const nextBtn = document.getElementById("nextBtn");
+const listenBtn = document.getElementById("listenBtn");
+const feedback = document.getElementById("feedback");
+const progressLabel = document.getElementById("progressLabel");
+const bar = document.getElementById("bar");
+const restartBtn = document.getElementById("restartBtn");
+
+function clean(v){
+  return v.trim().toLowerCase().replace(/[.!?,;:]+$/g,"");
+}
+
+function loadSentence(){
+  clueIndex = 0;
+  finishedCurrent = false;
+  answerInput.value = "";
+  answerInput.disabled = false;
+  checkBtn.disabled = false;
+  clueBtn.disabled = false;
+  clueBtn.textContent = "💡 Give me a clue";
+  nextBtn.classList.add("hidden");
+  feedback.className = "feedback";
+  feedback.textContent = "Think about the missing word. Then type your answer.";
+
+  sentenceText.textContent = activities[index].sentence;
+  progressLabel.textContent = `Sentence ${index+1} of ${activities.length}`;
+  bar.style.width = `${((index+1)/activities.length)*100}%`;
+
+  setTimeout(()=>answerInput.focus(),100);
+}
+
+function checkAnswer(){
+  if(finishedCurrent) return;
+
+  const value = clean(answerInput.value);
+
+  if(!value){
+    feedback.className = "feedback";
+    feedback.textContent = "Take your time. 😊 Type one word when you are ready.";
+    answerInput.focus();
+    return;
+  }
+
+  if(value === activities[index].answer){
+    finishedCurrent = true;
+    feedback.className = "feedback good";
+    feedback.textContent = "Great! 😊 That word works in the sentence.";
+    answerInput.disabled = true;
+    checkBtn.disabled = true;
+    clueBtn.disabled = true;
+
+    if(index < activities.length - 1){
+      nextBtn.classList.remove("hidden");
+    }else{
+      nextBtn.classList.add("hidden");
+      setTimeout(()=>{
+        feedback.className = "feedback good";
+        feedback.innerHTML = "<strong>Wonderful work! 🌟</strong><br>You finished all 5 sentences.<br>Now read your completed sentences to a partner. Speak slowly and clearly. 😊";
+      },250);
+    }
+  }else{
+    feedback.className = "feedback";
+    if(clueIndex === 0){
+      feedback.textContent = "Good try! 🌟 Think about the sentence again. You can ask for a clue.";
+    }else if(clueIndex === 1){
+      feedback.textContent = "Nice thinking. 😊 Try again, or ask for one more clue.";
+    }else{
+      feedback.textContent = "Keep thinking. 🌱 Look at the park picture or your vocabulary list. Then try again.";
+    }
+    answerInput.value = "";
+    answerInput.focus();
+  }
+}
+
+function giveClue(){
+  if(finishedCurrent) return;
+
+  if(clueIndex < 2){
+    feedback.className = "feedback";
+    feedback.textContent = activities[index].clues[clueIndex];
+    clueIndex++;
+    if(clueIndex === 2){
+      clueBtn.textContent = "Two clues used";
+      clueBtn.disabled = true;
+    }
+  }
+}
+
+function nextSentence(){
+  if(!finishedCurrent) return;
+  if(index < activities.length - 1){
+    index++;
+    loadSentence();
+  }
+}
+
+function listen(){
+  if(!("speechSynthesis" in window)){
+    feedback.className = "feedback";
+    feedback.textContent = "Please read the sentence slowly. 😊";
+    return;
+  }
+  speechSynthesis.cancel();
+  const spoken = activities[index].sentence.replace("______","blank");
+  const u = new SpeechSynthesisUtterance(spoken);
+  u.lang = "en-US";
+  u.rate = 0.72;
+  speechSynthesis.speak(u);
+}
+
+function restart(){
+  if("speechSynthesis" in window) speechSynthesis.cancel();
+  index = 0;
+  loadSentence();
+}
+
+checkBtn.addEventListener("click", checkAnswer);
+clueBtn.addEventListener("click", giveClue);
+nextBtn.addEventListener("click", nextSentence);
+listenBtn.addEventListener("click", listen);
+restartBtn.addEventListener("click", restart);
+answerInput.addEventListener("keydown", e => {
+  if(e.key === "Enter") checkAnswer();
+});
+
+loadSentence();
+</script>
+</body>
+</html>
